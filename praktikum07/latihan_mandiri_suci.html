@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 480px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+    }
+
+    .form-grup {
+      margin-bottom: 12px;
+    }
+
+    .form-grup input {
+      padding: 5px;
+      margin-left: 5px;
+    }
+
+    .tombol {
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+
+    .pesan-error {
+      color: red;
+    }
+
+    .tabel-hasil {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .tabel-hasil th,
+    .tabel-hasil td {
+      border: 1px solid #999;
+      padding: 6px;
+      text-align: left;
+    }
+
+    .tabel-hasil th {
+      background: #eee;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Form Penilaian Mahasiswa</h1>
+
+  <div class="form-grup">
+    <label for="namaMhs">Nama:</label>
+    <input type="text" id="namaMhs">
+  </div>
+  <div class="form-grup">
+    <label for="nilaiMhs">Nilai (0-100):</label>
+    <input type="number" id="nilaiMhs">
+  </div>
+  <button class="tombol" id="tombolHitung">Proses Nilai</button>
+
+  <p class="pesan-error" id="teksError"></p>
+
+  <table class="tabel-hasil">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Nilai</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="badanTabel"></tbody>
+  </table>
+
+  <script>
+    // Function dengan parameter dan return
+    function cekKelulusan(skor) {
+      if (skor >= 60) {
+        return "Lulus";
+      }
+      return "Tidak Lulus";
+    }
+
+    document.getElementById("tombolHitung").addEventListener("click", function () {
+      const namaMahasiswa = document.getElementById("namaMhs").value.trim();
+      const nilaiTeks = document.getElementById("nilaiMhs").value.trim();
+      const elemenError = document.getElementById("teksError");
+
+      elemenError.textContent = "";
+
+      // Validasi
+      if (namaMahasiswa === "") {
+        elemenError.textContent = "Nama wajib diisi";
+        return;
+      }
+      if (nilaiTeks === "") {
+        elemenError.textContent = "Nilai wajib diisi";
+        return;
+      }
+      const nilaiAngka = Number(nilaiTeks);
+      if (isNaN(nilaiAngka) || nilaiAngka < 0 || nilaiAngka > 100) {
+        elemenError.textContent = "Nilai harus 0-100";
+        return;
+      }
+
+      // Tambah baris ke tabel
+      const hasilStatus = cekKelulusan(nilaiAngka);
+      const barisBaru = document.createElement("tr");
+      [namaMahasiswa, nilaiAngka, hasilStatus].forEach(function (isiKolom) {
+        const kolom = document.createElement("td");
+        kolom.textContent = isiKolom;
+        barisBaru.appendChild(kolom);
+      });
+      document.getElementById("badanTabel").appendChild(barisBaru);
+    });
+  </script>
+</body>
+</html>
