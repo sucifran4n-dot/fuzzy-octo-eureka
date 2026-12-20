@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Praktikum Pemrograman Web</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            height: 100%;
+            font-family: "Times New Roman", serif;
+        }
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* HEADER */
+        header {
+            background-color: cyan;
+            text-align: center;
+            padding: 15px 0;
+        }
+        header h1 { margin: 5px 0; }
+        header h3 { margin: 5px 0; }
+
+        /* BAGIAN TENGAH */
+        .tengah {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* MENU */
+        nav {
+            width: 105px;
+            background-color: white;
+            border-right: 1px solid gray;
+            padding-top: 5px;
+        }
+        nav a { color: purple; }
+
+        /* ISI */
+        main {
+            flex: 1;
+            background-color: pink;
+            padding: 5px 15px;
+            overflow: auto;
+        }
+        .halaman { display: none; }
+        .halaman.aktif { display: block; }
+
+        /* FOOTER */
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+
+        <header>
+            <h1>Praktikum Pemrograman Web</h1>
+            <h3>Suci Franandwita (0110226005) - Teknik Informatika 2022</h3>
+        </header>
+
+        <div class="tengah">
+            <nav>
+                <ol>
+                    <li><a href="#" onclick="tampil('p1')">Praktikum 1</a></li>
+                    <li><a href="#" onclick="tampil('p2')">Praktikum 2</a></li>
+                </ol>
+            </nav>
+
+            <main>
+                <div id="p1" class="halaman">
+                    <h1>Praktikum 1</h1>
+                </div>
+                <div id="p2" class="halaman aktif">
+                    <h1>Praktikum 2</h1>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            Dev By Suci &copy; 2026
+        </footer>
+
+    </div>
+
+    <script>
+        function tampil(id) {
+            document.querySelectorAll('.halaman').forEach(function (h) {
+                h.classList.remove('aktif');
+            });
+            document.getElementById(id).classList.add('aktif');
+        }
+    </script>
+</body>
+</html>
